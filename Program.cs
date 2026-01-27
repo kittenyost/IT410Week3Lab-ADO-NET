@@ -11,18 +11,15 @@ namespace IT410Week2Lab
 
             var repo = new OrderRepository(connectionString);
 
-            // ---- Test UPDATE ----
             Console.WriteLine("=== UPDATE Order Status ===");
             bool updateOk = repo.UpdateOrderStatus(3, "Completed");
             Console.WriteLine($"Update success: {updateOk}");
 
-            // ---- Test DELETE ----
             Console.WriteLine();
             Console.WriteLine("=== DELETE OrderItem ===");
             bool deleteOk = repo.DeleteOrderItem(2);
             Console.WriteLine($"Delete success: {deleteOk}");
 
-            // ---- Test TRANSACTION ----
             Console.WriteLine();
             Console.WriteLine("=== TRANSACTION: Update Order + Add Item ===");
             bool txOk = repo.UpdateOrderAndAddItem(
@@ -32,11 +29,18 @@ namespace IT410Week2Lab
                 quantity: 1,
                 unitPrice: 3.49m
             );
-
             Console.WriteLine($"Transaction success: {txOk}");
 
             Console.WriteLine();
-            Console.WriteLine("Press any key to exit...");
+            Console.WriteLine("=== Week 4 Catalog Performance Test ===");
+
+            var catalogRepo = new CatalogRepository(connectionString);
+
+            catalogRepo.LoadCatalog_VersionA();
+            catalogRepo.LoadCatalog_VersionB();
+
+            Console.WriteLine();
+            Console.WriteLine("Done. Press any key to exit...");
             Console.ReadKey();
         }
     }
